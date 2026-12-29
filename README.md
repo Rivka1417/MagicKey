@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/MagicKeyLogo.jpeg" alt="The Magic Key" width="640">
+<img src="docs/logo-animated.webp" alt="The Magic Key" width="720">
 
 # The Magic Key
 
@@ -119,6 +119,7 @@ MagicKey/
 ├── hebrew.json              Hebrew words used by the tools
 ├── window_text.json         Window text in both languages
 ├── assets/                  Logo
+├── docs/                    Animated logo for this page
 │
 ├── magickey/
 │   ├── app.py               Starts the program, one copy at a time
@@ -142,7 +143,7 @@ MagicKey/
 └── tests/                   Automatic tests, examples in cases.json
 ```
 
-The code itself contains no Hebrew. All Hebrew text is in the data files.
+On-screen text and Hebrew vocabulary are kept in JSON files, separate from the code, so wording can be changed without programming.
 
 ### Add a tool
 
