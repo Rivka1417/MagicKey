@@ -34,7 +34,10 @@ Free. One file. Nothing to install.
 | A number, alone or with a Hebrew noun | The number in Hebrew words, masculine or feminine |
 | A sum in shekels, such as 12.50 | Shekels and agorot in Hebrew words |
 | A Hebrew acronym | The full phrase, and the other way round |
-| A whole paragraph | Only what needs converting changes, and the text is aligned |
+| A Hebrew paragraph | Aligned to the right |
+| An English paragraph | Aligned to the left |
+
+**Whole texts get both at once.** Select a paragraph or a document and press F9: the text is aligned by its language, and every exercise, sum, number and acronym inside it is converted. Everything else stays as it was.
 
 ## Good to know
 
@@ -104,44 +107,42 @@ flowchart LR
 
 ### Project structure
 
-**The tools**
+```
+MagicKey/
+├── main.py                  Entry point
+├── settings.py              The key, and alignment on or off
+├── run.bat                  Runs from source
+├── build_exe.bat            Builds the EXE
+├── requirements.txt         Required packages
+│
+├── acronyms.txt             Acronym list
+├── hebrew.json              Hebrew words used by the tools
+├── window_text.json         Window text in both languages
+├── assets/                  Logo
+│
+├── magickey/
+│   ├── app.py               Starts the program, one copy at a time
+│   ├── window.py            Main window and the icon next to the clock
+│   ├── language.py          Hebrew or English window
+│   ├── logo.py              Cuts the logo out of the picture
+│   ├── drawn_logo.py        Backup logo
+│   │
+│   ├── hotkey.py            Listens for F9 in the background
+│   ├── magic.py             Copy, align, convert, paste, undo
+│   ├── keyboard.py          Sends key presses to Windows
+│   ├── converter.py         Chooses the right tool
+│   ├── fulltext.py          Converts inside a whole text
+│   │
+│   ├── calculator.py        Exercises, powers, logarithms
+│   ├── hebrew_numbers.py    Numbers and money to Hebrew words
+│   ├── hebrew_date.py       Hebrew dates, "today" and "now"
+│   ├── acronyms.py          Opens and shortens acronyms
+│   └── hebrew.py            Loads hebrew.json
+│
+└── tests/                   Automatic tests, examples in cases.json
+```
 
-| File | Purpose |
-|---|---|
-| `calculator.py` | Exercises, powers, logarithms |
-| `hebrew_numbers.py` | Numbers and money to Hebrew words |
-| `hebrew_date.py` | Hebrew dates, "today" and "now" |
-| `acronyms.py` | Opens and shortens acronyms |
-
-**The engine**
-
-| File | Purpose |
-|---|---|
-| `hotkey.py` | Listens for the key in the background |
-| `magic.py` | Copy, convert, paste, undo |
-| `converter.py` | Chooses the right tool |
-| `fulltext.py` | Converts inside a whole text |
-| `keyboard.py` | Sends key presses to Windows |
-| `hebrew.py` | Loads the Hebrew words from `hebrew.json` |
-
-**The window**
-
-| File | Purpose |
-|---|---|
-| `app.py` | Starts the program and keeps a single copy running |
-| `window.py` | Main window and the icon next to the clock |
-| `language.py` | Hebrew or English |
-| `logo.py`, `drawn_logo.py` | The logo, and a backup when there is no picture |
-
-**Data you can edit without programming**
-
-| File | Purpose |
-|---|---|
-| `acronyms.txt` | Acronym list |
-| `hebrew.json` | Hebrew words used by the tools |
-| `window_text.json` | Window text in both languages |
-
-The code files are in the `magickey` folder, and the data files are in the main folder. The code itself contains no Hebrew.
+The code itself contains no Hebrew. All Hebrew text is in the data files.
 
 ### Add a tool
 
