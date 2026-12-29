@@ -1,166 +1,150 @@
+<div align="center">
+
+<img src="assets/MagicKeyLogo.jpeg" alt="The Magic Key" width="640">
+
 # The Magic Key
 
-**One key that transforms text in place, in any Windows program.**
+**Select text in any Windows program, press F9, and it changes in place.**
 
-Select some text, press **F9**, and it is replaced with the result: an exercise is solved, a number becomes Hebrew words, a date becomes a Hebrew date. There is nothing to copy, and no other window to open.
+### [⬇ Download for Windows](https://github.com/Rivka1417/MagicKey/releases/latest/download/MagicKey.exe)
 
-## Contents
+Free. One file. Nothing to install.
 
-- [Features](#features)
-- [Quick start](#quick-start)
-- [Usage](#usage)
-- [Customization](#customization)
-- [Building an EXE](#building-an-exe)
-- [How it works](#how-it-works)
-- [Project structure](#project-structure)
-- [Development](#development)
-- [Privacy](#privacy)
-- [Known limitations](#known-limitations)
+</div>
 
-## Features
+## Getting started
 
-| Tool | You select | You get |
-|---|---|---|
-| Calculator | `250*1.18` | `295` |
-| Powers | `2^4=` | `2⁴=16` |
-| Powers, no `=` sign | `2^4` or `x^2+3x` | `2⁴` or `x²+3x` |
-| Logarithm with a base | `log2(8)=` | `log₂(8)=3` |
-| Logarithms and *e* | `LOG(1000)=`, `ln(e^2)=`, `2e=` | `log₁₀(1000)=3`, `ln(e²)=2`, `2e=5.436564` |
-| Numbers to words | A number, alone or with a Hebrew noun | Hebrew words, masculine or feminine to match the noun |
-| Money to words | A sum in shekels, such as 12.50 | Shekels and agorot in Hebrew words |
-| Acronyms | A Hebrew acronym, or its full phrase | The full phrase, or the acronym |
-| Hebrew date | `30/12/2026` | The matching Hebrew date |
-| Today | `today`, `tomorrow`, `yesterday`, `now` | `Wednesday, December 30, 2026`, or the time |
-| Alignment | A Hebrew or English paragraph | Aligned to the right or to the left |
+1. **[Download MagicKey.exe](https://github.com/Rivka1417/MagicKey/releases/latest/download/MagicKey.exe)** and save it in a permanent folder.
+2. **Double-click it.** The window opens in Hebrew or English.
+3. **Try it:** type `250*1.18` in any program, select it and press **F9**.
 
-The words in the *Today* tool also work in Hebrew, and then the result includes the Hebrew date.
+> [!NOTE]
+> Windows may show a warning the first time, because the file is not digitally signed. To continue, choose **More info** and then **Run anyway**.
 
-**Also included**
+## What it can do
 
-- **Whole texts:** select a paragraph or a document, and only the parts that need converting change.
-- **Undo:** a second press restores the previous text.
-- **Hebrew and English window:** switch with one click. The choice is remembered.
-- **Runs quietly:** closing the window leaves the program next to the clock.
-
-## Quick start
-
-**Requirements:** Windows and [Python 3](https://www.python.org/downloads/). An [EXE](#building-an-exe) runs without Python.
-
-1. Double-click `run.bat`. The first run installs the required packages.
-2. Type `250*1.18` in any program and select it.
-3. Press **F9**.
-
-## Usage
-
-| To do this | Do this |
+| You select | You get |
 |---|---|
-| Convert | Select text and press F9 |
-| Undo | Wait a second and press F9 again, within 8 seconds, without selecting anything |
-| Restore a whole text | Select the converted text again and press F9 |
-| Change the window language | Click the language name at the top of the window |
-| Pause or quit | Use the window buttons, or right-click the icon next to the clock |
+| `250*1.18` | `295` |
+| `2^4=` | `2⁴=16` |
+| `log2(8)=` | `log₂(8)=3` |
+| `30/12/2026` | The Hebrew date |
+| `today`, in English or Hebrew | The full date |
+| `now`, in English or Hebrew | The time |
+| A number, alone or with a Hebrew noun | The number in Hebrew words, masculine or feminine |
+| A sum in shekels, such as 12.50 | Shekels and agorot in Hebrew words |
+| A Hebrew acronym | The full phrase, and the other way round |
+| A whole paragraph | Only what needs converting changes, and the text is aligned |
 
-Dates and the word "today" are converted only when selected on their own, so a document that mentions them is never changed by surprise.
+## Good to know
 
-### Calculator syntax
+- **Undo:** wait a second and press F9 again, without selecting anything. This works for 8 seconds.
+- **It keeps running:** closing the window leaves the program next to the clock. To quit, use the **Quit** button.
+- **Your own acronyms:** click **Edit the acronym list** in the window.
+- **Privacy:** your text is processed on your computer only. The program has no code that connects to the internet.
+
+<details>
+<summary><b>Calculator syntax</b></summary>
+
+<br>
 
 | Write | Meaning |
 |---|---|
-| `+` `-` `*` `/` `( )` | Basic arithmetic. `×` and `÷` also work |
-| `2^4`, `2^-1`, `2^(3+1)`, `2⁴` | Powers |
-| `log(100)` or `log 100` | Logarithm, base 10 |
-| `log2(8)`, `log_2(8)` or `log₂(8)` | Logarithm, any base |
-| `ln(5)` or `ln 5` | Natural logarithm, base *e* |
-| `e` or `E` | Euler's number, 2.718282 |
+| `+` `-` `*` `/` `( )` | Basic arithmetic |
+| `2^4`, `2^-1`, `2^(3+1)` | Powers |
+| `log(100)` | Logarithm, base 10 |
+| `log2(8)` | Logarithm, any base |
+| `ln(5)` | Natural logarithm |
+| `e` | Euler's number, 2.718282 |
 
-With `=` at the end, the exercise stays and the result is added. Without it, the result replaces the exercise, except for powers written with `^` and logarithms, which first get a nicer form. Select the nicer form again to solve it. Inside a whole text, powers, logarithms and *e* are solved only when they end with `=`.
+With `=` at the end, the exercise stays and the result is added. Without it, the result replaces the exercise. Powers and logarithms without `=` first get a nicer form, and selecting that form again solves them.
 
-## Customization
+</details>
 
-| What | Where |
-|---|---|
-| The key | `HOTKEY` in `settings.py`, for example `"f8"` or `"ctrl+alt+m"` |
-| Automatic alignment | `ALIGN_TEXT` in `settings.py` |
-| Acronyms | `acronyms.txt`, one per line. Changes apply immediately |
-| Window text | `window_text.json` |
-| Logo | A picture at least 1000 pixels wide, in 16:9, in the `assets` folder. The crop positions are in `magickey/logo.py` |
+<details>
+<summary><b>Known limitations</b></summary>
 
-After changing anything except the acronyms, quit the program and start it again.
+<br>
 
-## Building an EXE
-
-Double-click `build_exe.bat`. It creates `dist\MagicKey.exe`, a single file that runs on Windows computers without Python. Changes to `settings.py` must be made before building.
-
-**Sharing it:** send only `MagicKey.exe`. There is nothing to install, a double-click starts it. The file is not digitally signed, so Windows may show a warning the first time.
-
-## How it works
-
-```
-F9 pressed        hotkey.py      Windows reports the key press
-     |
-Copy              magic.py       copies the selection to the clipboard
-     |
-Convert           converter.py   tries each tool until one recognizes the text
-     |            fulltext.py    if none does, looks for parts to convert inside it
-     |
-Paste             magic.py       pastes the result and restores the clipboard text
-```
-
-## Project structure
-
-```
-main.py                 entry point
-settings.py             user settings
-run.bat                 installs what is missing and starts the program
-build_exe.bat           creates the EXE
-requirements.txt        required packages
-acronyms.txt            acronym list, editable
-hebrew.json             Hebrew vocabulary used by the tools
-window_text.json        window text in Hebrew and English
-assets/                 logo picture
-magickey/
-    app.py              startup, single running copy
-    window.py           main window and the icon next to the clock
-    language.py         Hebrew or English window text
-    logo.py             cuts the logo and icon out of the picture
-    drawn_logo.py       backup logo when there is no picture
-    hotkey.py           background key listener
-    keyboard.py         sends key presses to Windows
-    magic.py            copy, convert, paste, undo
-    converter.py        chooses the right tool
-    fulltext.py         converts inside whole texts
-    calculator.py       calculator
-    hebrew_numbers.py   numbers and money to words
-    hebrew_date.py      Hebrew dates and "today"
-    acronyms.py         opens and shortens acronyms
-    hebrew.py           loads the Hebrew vocabulary
-tests/                  automatic tests
-```
-
-The source code contains no Hebrew. All Hebrew text is kept in the data files.
-
-## Development
-
-Run the tests from the project folder:
-
-```
-python -m unittest discover tests
-```
-
-**Adding a tool**
-
-1. Write a function that receives the selected text and returns the result, or `None` if the text is not meant for it.
-2. Add the function to `CONVERTERS` in `magickey/converter.py`. The first tool that returns a result wins, so order matters.
-3. Add examples to `tests/cases.json`.
-
-## Privacy
-
-Text is processed on your computer. The program itself has no code that connects to the internet, and does not save the text you convert. An internet connection is needed only to install packages.
-
-## Known limitations
-
-- Works on Windows only.
+- Windows only.
 - Hebrew dates follow the daytime. After sunset the next Hebrew day has already begun, and the program does not account for that.
 - Dates are read as day/month/year, for the years 1900 to 2200.
-- Only text on the clipboard is restored after a conversion. A copied picture or file is not.
-- Alignment and undo use the standard Windows shortcuts, so they depend on the program you are typing in.
+- After a conversion, only text is restored to the clipboard. A copied picture or file is not.
+
+</details>
+
+---
+
+## For developers
+
+You only need this part to change the program. To use it, [download it](https://github.com/Rivka1417/MagicKey/releases/latest).
+
+### Run from source
+
+Requires Windows and [Python 3](https://www.python.org/downloads/).
+
+```
+git clone https://github.com/Rivka1417/MagicKey.git
+cd MagicKey
+run.bat
+```
+
+| Task | How |
+|---|---|
+| Build the EXE | Run `build_exe.bat`. The result is `dist\MagicKey.exe` |
+| Run the tests | `python -m unittest discover tests` |
+| Change the key or turn off alignment | Edit `settings.py` before building |
+
+### How it works
+
+```mermaid
+flowchart LR
+    A[F9 pressed] --> B[Copy the selection] --> C[Find the right tool] --> D[Paste the result]
+```
+
+### Project structure
+
+**The tools**
+
+| File | Purpose |
+|---|---|
+| `calculator.py` | Exercises, powers, logarithms |
+| `hebrew_numbers.py` | Numbers and money to Hebrew words |
+| `hebrew_date.py` | Hebrew dates, "today" and "now" |
+| `acronyms.py` | Opens and shortens acronyms |
+
+**The engine**
+
+| File | Purpose |
+|---|---|
+| `hotkey.py` | Listens for the key in the background |
+| `magic.py` | Copy, convert, paste, undo |
+| `converter.py` | Chooses the right tool |
+| `fulltext.py` | Converts inside a whole text |
+| `keyboard.py` | Sends key presses to Windows |
+| `hebrew.py` | Loads the Hebrew words from `hebrew.json` |
+
+**The window**
+
+| File | Purpose |
+|---|---|
+| `app.py` | Starts the program and keeps a single copy running |
+| `window.py` | Main window and the icon next to the clock |
+| `language.py` | Hebrew or English |
+| `logo.py`, `drawn_logo.py` | The logo, and a backup when there is no picture |
+
+**Data you can edit without programming**
+
+| File | Purpose |
+|---|---|
+| `acronyms.txt` | Acronym list |
+| `hebrew.json` | Hebrew words used by the tools |
+| `window_text.json` | Window text in both languages |
+
+The code files are in the `magickey` folder, and the data files are in the main folder. The code itself contains no Hebrew.
+
+### Add a tool
+
+1. Write a function that receives the selected text and returns the result, or `None` if the text is not meant for it.
+2. Add it to `CONVERTERS` in `magickey/converter.py`. The first tool that returns a result wins.
+3. Add examples to `tests/cases.json`.
