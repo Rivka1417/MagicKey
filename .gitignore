@@ -1,0 +1,15 @@
+# Created by the build
+build/
+dist/
+*.spec
+icon.ico
+
+# Python cache
+__pycache__/
+
+# Private
+email/
+
+# Editor settings
+.idea/
+.vscode/

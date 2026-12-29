@@ -1,0 +1,128 @@
+{
+  "he": {
+    "title": "מקש הקסם",
+    "starting": "מתחיל...",
+    "how": "מסמנים מילה או טקסט שלם ולוחצים",
+    "undo_hint": "התחרטת? לחיצה נוספת מיד אחרי ההמרה מחזירה את הקודם",
+    "edit_acronyms": "עריכת רשימת ראשי התיבות",
+    "pause": "השהה",
+    "resume": "הפעל",
+    "retry": "נסה שוב",
+    "hide": "הסתר",
+    "quit": "יציאה",
+    "open": "פתח",
+    "toggle": "השהה / הפעל",
+    "keeps_running": "גם כשסוגרים את החלון, התוכנה ממשיכה לפעול ליד השעון",
+    "tray_note": "התוכנה ממשיכה לפעול. לפתיחה: האייקון ליד השעון",
+    "already_running": "התוכנה כבר פועלת. האייקון שלה נמצא ליד השעון.",
+    "status": {
+      "on": "פועל",
+      "off": "מושהה",
+      "busy": "המקש תפוס בתוכנה אחרת",
+      "error": "הקיצור ב-settings.py לא תקין"
+    },
+    "examples": [
+      [
+        "250*1.18",
+        "←",
+        "295"
+      ],
+      [
+        "2^4=",
+        "←",
+        "2⁴=16"
+      ],
+      [
+        "3 ילדים",
+        "←",
+        "שלושה ילדים"
+      ],
+      [
+        "12.50 ש\"ח",
+        "←",
+        "שנים עשר שקלים וחמישים אגורות"
+      ],
+      [
+        "עו\"ד",
+        "↔",
+        "עורך דין"
+      ],
+      [
+        "30/12/2026",
+        "←",
+        "כ' בטבת תשפ\"ז"
+      ],
+      [
+        "היום  /  TODAY",
+        "←",
+        "התאריך של היום"
+      ]
+    ],
+    "right_to_left": true,
+    "switch": "English",
+    "crashed": "קרתה תקלה והתוכנה נסגרה. פרטים:"
+  },
+  "en": {
+    "title": "The Magic Key",
+    "starting": "Starting...",
+    "how": "Select a word or a whole text and press",
+    "undo_hint": "Changed your mind? Press again right away to undo",
+    "edit_acronyms": "Edit the acronym list",
+    "pause": "Pause",
+    "resume": "Resume",
+    "retry": "Try again",
+    "hide": "Hide",
+    "quit": "Quit",
+    "open": "Open",
+    "toggle": "Pause / Resume",
+    "keeps_running": "The program keeps running next to the clock when you close this window",
+    "tray_note": "Still running. To open it, use the icon next to the clock.",
+    "already_running": "The program is already running. Its icon is next to the clock.",
+    "status": {
+      "on": "Running",
+      "off": "Paused",
+      "busy": "Another program is using this key",
+      "error": "The key in settings.py is not valid"
+    },
+    "examples": [
+      [
+        "250*1.18",
+        "→",
+        "295"
+      ],
+      [
+        "2^4=",
+        "→",
+        "2⁴=16"
+      ],
+      [
+        "3 ילדים",
+        "→",
+        "שלושה ילדים"
+      ],
+      [
+        "12.50 ש\"ח",
+        "→",
+        "שנים עשר שקלים וחמישים אגורות"
+      ],
+      [
+        "עו\"ד",
+        "↔",
+        "עורך דין"
+      ],
+      [
+        "30/12/2026",
+        "→",
+        "כ' בטבת תשפ\"ז"
+      ],
+      [
+        "TODAY",
+        "→",
+        "Today's full date"
+      ]
+    ],
+    "right_to_left": false,
+    "switch": "עברית",
+    "crashed": "Something went wrong and the program closed. Details:"
+  }
+}
