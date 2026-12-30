@@ -3,10 +3,11 @@ import re
 
 from .acronyms import acronym, normalize_quotes, shorten
 from .calculator import calc, pretty
+from .equations import equation
 from .hebrew_date import hebrew_date, today_word
 from .hebrew_numbers import money, number
 
-CONVERTERS = [calc, pretty, hebrew_date, today_word, money, number, acronym, shorten]
+CONVERTERS = [calc, equation, pretty, hebrew_date, today_word, money, number, acronym, shorten]
 
 
 def convert(text):

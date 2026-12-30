@@ -3,6 +3,7 @@ import re
 
 from .acronyms import acronym, load, normalize_quotes
 from .calculator import LOWERED, RAISED_RUN, calc, tidy
+from .equations import equation
 from .hebrew import HEBREW, LETTERS, PREFIXES, SHEKEL_SIGN
 from .hebrew_numbers import money, number, words
 
@@ -14,8 +15,9 @@ SHEKELS = "|".join([Q.join(H["shekel_short"]), SHEKEL_SIGN, *H["shekel_words"]])
 PLURALS, SINGLE = "|".join(H["plural_endings"]), "|".join(H["single_nouns"])
 
 NAMES = rf"(?:log(?:_?\d+|[{LOWERED}]+)?|ln|e)(?![A-Za-z_])"
-EXERCISE = re.compile(rf"(?<![\w.,:/+*=\-^])\(*(?:\d|{NAMES})(?:[\d.,+\-*/×÷^() ]|{RAISED_RUN}|{NAMES})*(?:= *-?\d?)?",
+EXERCISE = re.compile(rf"(?<![\w.,:/+*=\-^])\(*(?:\d|{NAMES})(?:[\d.,+\-\u2212*/×÷^() ]|{RAISED_RUN}|{NAMES})*(?:= *~ *\d{{1,2}}(?!\w)|= *-?\d?)?",
                       re.IGNORECASE)
+LINE = re.compile(r"(?m)^([ \t]*(?:\d+[.)][ \t]+)?)([^\r\n]+?)([ \t]*)(?=\r|$)")
 AMOUNT = re.compile(rf"(?<![\w.,:/+*=\-\"'])([{PREFIXES}]{{0,2}})([-\u05be]?)({SHEKEL_SIGN}?)({NUM})([ \u00a0]?)"
                     rf"({SHEKELS}|{UNITS}|[{LETTERS}]+(?:{PLURALS})|{SINGLE}|)(?![\w\"\u05f4”'])")
 ACRONYM = re.compile(rf"(?<![\w\"\u05f4”'\u05f3’])[{LETTERS}]+(?:{Q}[{LETTERS}]|{G})(?!\w)")
@@ -28,7 +30,9 @@ def fix_exercise(m):
     run = m[0]
     if re.search(r"= *-?\d$", run):                   # already solved
         return run
-    core = run.rstrip(" ,.+-*/×÷^")
+    if "~" in run:                                  # asks for rounding: 10/3=~2
+        return calc(run) or run
+    core = run.rstrip(" ,.+-\u2212*/×÷^")
     while core.count(")") > core.count("("):        # a bracket that belongs to the sentence
         core = core[:core.rindex(")")].rstrip()
     while core.count("(") > core.count(")") and core.startswith("("):
@@ -58,11 +62,18 @@ def fix_amount(m):
     return prefix + result if result else m[0]
 
 
+def fix_line(m):
+    """A line that is only an equation, with or without a number such as 1. before it."""
+    solved = equation(m[2], in_text=True)
+    return m[1] + solved + m[3] if solved else m[0]
+
+
 def convert_text(text):
     """Returns the converted text, or None if there is nothing to change."""
     text = re.sub("[\u200e\u200f\u202a-\u202e]", "", text)
     table = load()
-    fixed = EXERCISE.sub(fix_exercise, text)
+    fixed = LINE.sub(fix_line, text)
+    fixed = EXERCISE.sub(fix_exercise, fixed)
     fixed = tidy(fixed)
     fixed = AMOUNT.sub(fix_amount, fixed)
     fixed = ACRONYM.sub(lambda m: acronym(normalize_quotes(m[0]), table) or m[0], fixed)

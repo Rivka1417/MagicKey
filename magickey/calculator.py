@@ -3,28 +3,41 @@ import ast
 import math
 import operator
 import re
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub,
        ast.Mult: operator.mul, ast.Div: operator.truediv}
+ROUND_TO = re.compile(r"\s*=?\s*~\s*(\d{1,2})$")      # =~2 asks for 2 digits after the point
 MAX_DIGITS = 50                          # refuse 9^9^9, which would freeze the program
 
 RAISED = dict(zip("0123456789+-nxe", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉ"))
 PLAIN = {high: low for low, high in RAISED.items()}
-RAISED_RUN = "[" + "".join(PLAIN) + "]+"
-# ^4, ^-2, ^n or ^(3+1), after a number, a bracket or a single letter
+DOT = "\u00b7"                           # Unicode has no small raised decimal point, so this stands in for it
+SMALL = "[" + "".join(PLAIN) + "]"
+PLAIN[DOT], RAISED["."] = ".", DOT
+RAISED_RUN = f"{SMALL}+(?:{DOT}{SMALL}+)*"
+# ^4, ^-2, ^n or ^(3+1), after a number, a bracket or a single letter. ^0.3 only after a letter,
+# because after a number the raised point would be displayed in the wrong order in Hebrew lines
 POWER = re.compile(r"(?<=[\dA-Za-z)])(?<![A-Za-z]{2})\^"
-                   r"(?:\(([\d+\-nxe]+)\)|(-?\d+)(?!\.?\d|\^)|(-?[nxe])(?![\w^]))")
+                   r"(?:(?<=[A-Za-z]\^)(?:\((-?\d+\.\d+)\)|(-?\d+\.\d+)(?!\.?\d|\^))|\(([\d+\-nxe]+)\)|(-?\d+)(?!\.?\d|\^)|(-?[nxe])(?![\w^]))")
 
 LOWERED = "₀₁₂₃₄₅₆₇₈₉"
 LOG_BASE = re.compile(r"(?<![A-Za-z_.])(log)_?(\d+) ?(?=\()", re.IGNORECASE)
 LOG_BARE = re.compile(r"(?<![A-Za-z_.])(log_?\d+) (\d+(?:\.\d+)?)(?![\w.(])", re.IGNORECASE)      # log2 8
 
 
+def plain_signs(text):
+    """Signs copied from formulas and web pages become the ones on the keyboard."""
+    text = text.replace("\u2212", "-").replace("\u22c5", "*")
+    return re.sub(f"(?<!{SMALL}){DOT}|{DOT}(?!{SMALL})", "*", text)
+
+
 def tidy(text):
     """Nicer writing: a small raised 4 in 2^4, and a small lowered 2 in log2(8)."""
     text = LOG_BARE.sub(r"\1(\2)", text)
     text = LOG_BASE.sub(lambda m: m[1].lower() + "".join(LOWERED[int(c)] for c in m[2]), text)
-    return POWER.sub(lambda m: "".join(RAISED[c] for c in m[1] or m[2] or m[3]), text)
+    return POWER.sub(lambda m: "".join(RAISED[c] for c in next(filter(None, m.groups()))), text)
 
 
 ATOM = rf"(?:\d+(?:\.\d+)?e?|e)(?:\^(?:\([^()]*\)|-?\d+|e)|{RAISED_RUN})?"
@@ -80,6 +93,17 @@ def evaluate(n):
     raise ValueError
 
 
+def round_to(n, digits):
+    """The number with this many digits after the point."""
+    exact = Decimal(n.numerator) / Decimal(n.denominator) if isinstance(n, Fraction) else Decimal(repr(n))
+    if abs(exact) >= 10**15:
+        return show(n if isinstance(n, int) else float(n))
+    rounded = exact.quantize(Decimal(1).scaleb(-min(digits, 12)), ROUND_HALF_UP)
+    text = f"{rounded:f}"
+    text = text.rstrip("0").rstrip(".") if "." in text else text
+    return "0" if text == "-0" else text
+
+
 def show(n):
     if isinstance(n, int): return str(n)
     if n and abs(n) < 0.000001:          # too small for 6 digits: 9.31323×10⁻¹⁰
@@ -89,7 +113,11 @@ def show(n):
 
 
 def calc(text):
+    text = plain_signs(text)
     original = text.strip().lower()
+    rounding = ROUND_TO.search(text.strip())
+    if rounding:
+        text = text.strip()[:rounding.start()] + "="
     text = text.replace("\u00a0", " ").strip().lower()   # Word's non-breaking space
     if text.startswith("="):             # the = sign was typed on the other side
         text = text.lstrip("= ").rstrip("= ") + "="
@@ -102,7 +130,7 @@ def calc(text):
     if not re.fullmatch(rf"(?:[\d.+\-*/()^ ]|{RAISED_RUN}|log_?|ln|e)+", expr):
         return None
     has_e = "e" in expr
-    if not (re.search(rf"(?:[\de)]|{RAISED_RUN})\s*[+\-*/^]|{RAISED_RUN}|log|ln", expr) or (solve and has_e)):
+    if not (re.search(rf"(?:[\de)]|{RAISED_RUN})\s*[+\-*/^]|{RAISED_RUN}|log|ln", expr) or (solve and has_e) or rounding):
         return None
     if re.fullmatch(r"\d+([/.\-])\d+\1\d+", expr):   # a date, not an exercise
         return None
@@ -111,7 +139,10 @@ def calc(text):
     if "**" in expr or "//" in expr:
         return None
     try:
-        result = show(evaluate(ast.parse(to_python(expr).strip(), mode="eval").body))
+        number = evaluate(ast.parse(to_python(expr).strip(), mode="eval").body)
+        if rounding:
+            return tidy(text) + round_to(number, int(rounding[1]))
+        result = show(number)
     except (ValueError, SyntaxError, ZeroDivisionError, OverflowError, TypeError):
         return None
     if solve:

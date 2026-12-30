@@ -28,6 +28,10 @@ Free. One file. Nothing to install.
 | `250*1.18` | `295` |
 | `2^4=` | `2⁴=16` |
 | `log2(8)=` | `log₂(8)=3` |
+| `3x+5=8` | `3x + 5 = 8 \| x = 1` |
+| `x^2+8x+15=0` | `x² + 8x + 15 = 0 \| x₁ = -5, x₂ = -3` |
+| `-2x<=6` | `-2x ≤ 6 \| x ≥ -3` |
+| `10/3=~2` | `10/3=3.33`, rounded to 2 digits |
 | `30/12/2026` | The Hebrew date |
 | `today`, in English or Hebrew | The full date |
 | `now`, in English or Hebrew | The time |
@@ -54,13 +58,16 @@ Free. One file. Nothing to install.
 | Write | Meaning |
 |---|---|
 | `+` `-` `*` `/` `( )` | Basic arithmetic |
-| `2^4`, `2^-1`, `2^(3+1)` | Powers |
+| `2^4`, `2^-1`, `2^(3+1)`, `e^-0.3` | Powers |
 | `log(100)` | Logarithm, base 10 |
 | `log2(8)` | Logarithm, any base |
 | `ln(5)` | Natural logarithm |
 | `e` | Euler's number, 2.718282 |
+| `=~2` at the end | Round to 2 digits after the point. Any number of digits works |
 
 With `=` at the end, the exercise stays and the result is added. Without it, the result replaces the exercise. Powers and logarithms without `=` first get a nicer form, and selecting that form again solves them.
+
+**Equations and inequalities** may have one unknown, in any letter except *e*, and use `=`, `<`, `>`, `<=` or `>=`. Linear and quadratic ones are always solved, higher powers only when their solutions are simple fractions or whole numbers. `x^2+8x+16=` means equals zero. `∈ ∅` means there is no real solution, and `∈ ℝ` means every number is a solution. Inside a whole text, an equation is solved when it is alone on its line.
 
 </details>
 
@@ -135,6 +142,7 @@ MagicKey/
 │   ├── fulltext.py          Converts inside a whole text
 │   │
 │   ├── calculator.py        Exercises, powers, logarithms
+│   ├── equations.py         Equations and inequalities
 │   ├── hebrew_numbers.py    Numbers and money to Hebrew words
 │   ├── hebrew_date.py       Hebrew dates, "today" and "now"
 │   ├── acronyms.py          Opens and shortens acronyms
